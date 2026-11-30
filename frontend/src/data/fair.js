@@ -119,7 +119,7 @@ const mockMemberNamesByYear = {
     { name: "N.T. Moorthy", role: "Vice Chairman", image: "/assets/fair_committee/N.T.Moorthy-  FATIA FAIR 2023 Chairman.jpg" },
     { name: "V.M. Elango", role: "Joint Secretary", image: "/assets/fair_committee/V.M.Elango-Director.jpg" },
     { name: "R. Balasubramanyan", role: "Joint Secretary", image: "/assets/r_balasubramaniam.jpg" },
-    { name: "K.P. Muthukumar", role: "Joint Secretary" },
+    { name: "K.P. Muthukumar", role: "Joint Secretary", image: "/assets/member_portraits/kp_muthukumar.jpg" },
     { name: "M. Rajesh", role: "Joint Secretary", image: "/assets/committee_chairmen/Agni M.Rajesh, By-Law Amendment Regulation Committee Chairman.jpeg" },
     { name: "P.A. Madheswaran", role: "Joint Secretary" },
     { name: "G. Senthil", role: "Chairman - Malar" },
@@ -144,7 +144,7 @@ const mockMemberNamesByYear = {
     { name: "P. Jayaprakash", role: "Vice Chairman", image: "/assets/fair_committee/Jayprakash.jpg" },
     { name: "V.M. Elango", role: "Joint Secretary", image: "/assets/fair_committee/V.M.Elango-Director.jpg" },
     { name: "G. Senthil", role: "Joint Secretary" },
-    { name: "K.P. Muthukumar", role: "Joint Secretary" },
+    { name: "K.P. Muthukumar", role: "Joint Secretary", image: "/assets/member_portraits/kp_muthukumar.jpg" },
     { name: "R. Balasubramanyan", role: "Joint Secretary", image: "/assets/r_balasubramaniam.jpg" },
     { name: "P.A. Madheswaran", role: "Joint Secretary" },
     { name: "M.R. Venkatachalam", role: "PRO", image: "/assets/fair_committee/M.R. Venkatachalam.jpg" }

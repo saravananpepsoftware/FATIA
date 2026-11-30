@@ -83,13 +83,6 @@ const MemberGallery = ({ photos = [], title = 'Photo Highlights', year = '' }) =
     setImageErrors((prev) => ({ ...prev, [index]: true }));
   };
 
-  // Helper to extract clean caption title (e.g. "FATIA Fair 2015 Keynote Session" -> "Keynote Session")
-  const getCleanCaption = (rawCaption, fallbackIndex) => {
-    if (!rawCaption) return `Expo Moment ${fallbackIndex + 1}`;
-    const cleaned = rawCaption.replace(/^(FATIA\s+Fair\s+\d{4}|Fair\s+\d{4})\s*[:-]?\s*/i, '');
-    return cleaned.trim() || rawCaption;
-  };
-
   return (
     <div className="member-gallery-luxury-wrapper">
       {/* 1. Header with Golden Subtitle & Laurel Wreaths */}
@@ -155,7 +148,6 @@ const MemberGallery = ({ photos = [], title = 'Photo Highlights', year = '' }) =
           {displayPhotos.map((photo, idx) => {
             const isError = imageErrors[idx] || !photo?.url;
             const isActive = idx === currentIndex;
-            const captionTitle = getCleanCaption(photo?.caption, idx);
 
             return (
               <div
@@ -180,107 +172,6 @@ const MemberGallery = ({ photos = [], title = 'Photo Highlights', year = '' }) =
                       {photo?.caption || `FATIA Fair ${cleanYear} Moment ${idx + 1}`}
                     </span>
                   </div>
-                )}
-
-                {/* Luxury Maroon & Gold Ribbon Wave Bottom Overlay */}
-                {!photo?.fitContain && (
-                  <div className="carousel-bottom-ribbon-overlay">
-                  {/* SVG Ribbon Wave with Flowing Gold Curves */}
-                  <svg
-                    className="carousel-ribbon-wave-svg"
-                    viewBox="0 0 1200 240"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <linearGradient id="maroonRibbonGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#44030E" stopOpacity="0.98" />
-                        <stop offset="35%" stopColor="#6C0B1C" stopOpacity="0.96" />
-                        <stop offset="70%" stopColor="#4D0512" stopOpacity="0.95" />
-                        <stop offset="100%" stopColor="#2E0209" stopOpacity="0.98" />
-                      </linearGradient>
-
-                      <linearGradient id="maroonRibbonGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#5E0918" stopOpacity="0.92" />
-                        <stop offset="60%" stopColor="#800D22" stopOpacity="0.88" />
-                        <stop offset="100%" stopColor="#45040E" stopOpacity="0.95" />
-                      </linearGradient>
-
-                      <linearGradient id="goldRibbonGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#FFF2B8" />
-                        <stop offset="30%" stopColor="#E2BB55" />
-                        <stop offset="70%" stopColor="#FFF8D6" />
-                        <stop offset="100%" stopColor="#C69528" />
-                      </linearGradient>
-
-                      <linearGradient id="goldRibbonGrad2" x1="100%" y1="100%" x2="0%" y2="0%">
-                        <stop offset="0%" stopColor="#E9C465" />
-                        <stop offset="50%" stopColor="#FFF5CE" />
-                        <stop offset="100%" stopColor="#9C6E15" />
-                      </linearGradient>
-
-                      <filter id="ribbonGlow" x="-10%" y="-10%" width="120%" height="130%">
-                        <feDropShadow dx="0" dy="4" stdDeviation="8" floodColor="#220106" floodOpacity="0.6" />
-                      </filter>
-                    </defs>
-
-                    {/* Deep Maroon Wave Base */}
-                    <path
-                      d="M 0 100 C 180 35, 380 125, 640 90 C 840 60, 1040 120, 1200 95 L 1200 240 L 0 240 Z"
-                      fill="url(#maroonRibbonGrad1)"
-                      filter="url(#ribbonGlow)"
-                    />
-
-                    {/* Gold Wave Crest Line */}
-                    <path
-                      d="M 0 100 C 180 35, 380 125, 640 90 C 840 60, 1040 120, 1200 95"
-                      stroke="url(#goldRibbonGrad1)"
-                      strokeWidth="3.4"
-                      fill="none"
-                    />
-
-                    {/* Right Dynamic Swoop Layer */}
-                    <path
-                      d="M 520 240 C 700 135, 940 185, 1200 80 L 1200 240 Z"
-                      fill="url(#maroonRibbonGrad2)"
-                    />
-                    <path
-                      d="M 520 240 C 700 135, 940 185, 1200 80"
-                      stroke="url(#goldRibbonGrad1)"
-                      strokeWidth="3.0"
-                      fill="none"
-                    />
-
-                    {/* Secondary Flowing Gold Accent Line */}
-                    <path
-                      d="M 100 145 C 340 100, 580 190, 920 140 C 1050 120, 1140 150, 1200 145"
-                      stroke="url(#goldRibbonGrad2)"
-                      strokeWidth="1.8"
-                      strokeOpacity="0.85"
-                      fill="none"
-                    />
-                    <path
-                      d="M 680 240 C 840 170, 1040 198, 1200 135"
-                      stroke="url(#goldRibbonGrad2)"
-                      strokeWidth="1.6"
-                      strokeOpacity="0.75"
-                      fill="none"
-                    />
-                  </svg>
-
-                  {/* Ribbon Content (Pill, Large Caption Title, Gold Underline) */}
-                  <div className="carousel-caption-content">
-                    <div className="carousel-caption-pill">
-                      FATIA Fair {cleanYear}
-                    </div>
-                    <h3 className="carousel-caption-title">
-                      {captionTitle}
-                    </h3>
-                    <div className="carousel-caption-underline" aria-hidden="true" />
-                  </div>
-                </div>
                 )}
               </div>
             );
