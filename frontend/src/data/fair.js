@@ -14,9 +14,12 @@ export const getFairDropdownTitle = (year) => fairDropdownTitles[year] || `${yea
 
 const mockMemberNamesByYear = {
   2027: [
-    { name: "P. Dhanapalan", role: "Chairman", image: "/assets/board/Balu@P.Dhanapalan-Vice President.jpg" },
-    { name: "N.T. Moorthy", role: "Secretary", image: "/assets/board/N.T.Moorthy-Joint  Secretary.jpg" },
-    { name: "P. Gopalakrishnan", role: "Treasurer", image: "/assets/board/P.Gopalakrishnan-Assistant Treasurer.jpg" }
+    { name: "R. Senthil Kumar", role: "Chairman", image: "/assets/fair_committee/Senthil.jpg" },
+    { name: "P. Chinnasamy", role: "Vice Chairman", image: "/assets/fair_committee/P.CHINNASAMY  PONSHANKAR AGENCIES.jpg" },
+    { name: "K. Shivakumar", role: "Secretary", image: "/assets/board/K.Sivakumar-Director.jpg" },
+    { name: "K. Muthusamy", role: "Treasurer", image: "/assets/committee_chairmen/Sekar@K.Muthusamy, Taxation Committee Chairman.jpg" },
+    { name: "R. Manohar", role: "Joint Secretary", image: "/assets/fair_committee/manokar rmbf rooster sheet photo.JPG" },
+    { name: "K. Anbalagan", role: "Joint Secretary", image: "/assets/k_anbazhagan.jpg" }
   ],
   2025: [
     // Board Members (Top 3)
@@ -183,15 +186,22 @@ export const getFairDataByYear = (year) => {
   });
 
   const boardMembers =
-    [2016, 2018, 2023, 2025].includes(numericYear)
+    [2016, 2018, 2023, 2025, 2027].includes(numericYear)
       ? []
       : allCommittee.slice(0, 3);
   const additionalCommittee =
-    [2016, 2018, 2023, 2025].includes(numericYear)
+    [2016, 2018, 2023, 2025, 2027].includes(numericYear)
       ? allCommittee
       : allCommittee.slice(3);
 
   const committeeSectionsByYear = {
+    2027: [
+      {
+        badge: 'FAIR 2027 COMMITTEE',
+        title: 'FATIA FAIR 2027 COMMITTEE',
+        members: allCommittee,
+      },
+    ],
     2016: [
       {
         badge: 'FAIR 2016 COMMITTEE',
