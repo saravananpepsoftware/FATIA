@@ -295,11 +295,15 @@ export const getFairDataByYear = (year) => {
       { url: '/assets/fatia_fair/2023/fair-2023-inauguration.jpg', caption: `FATIA Fair 2023 Lamp Lighting Inauguration` },
       { url: '/assets/fatia_fair/2023/fair-2023-aerial-hall.jpg', caption: `FATIA Fair 2023 Trade Expo Hall` },
       { url: '/assets/fatia_fair/2023/fair-2023-machinery-visit.jpg', caption: `FATIA Fair 2023 Industrial Machinery Pavilion` },
-      { url: '/assets/fatia_fair/2023/fair-2023-exhibition-stall.jpg', caption: `FATIA Fair 2023 Exhibition Stalls` }
+      { url: '/assets/fatia_fair/2023/fair-2023-exhibition-stall.jpg', caption: `FATIA Fair 2023 Exhibition Stalls` },
+      { url: '/assets/fatia_fair/2023/fair-2023-asianpaints-stall.jpg', caption: `FATIA Fair 2023 Stall Award Presentation` }
     ],
     2025: [
       { url: '/assets/fatia_fair/2025/fair-2025-inauguration.jpg', caption: `FATIA Fair 2025 Lamp Lighting Inauguration`, objectPosition: 'center top' },
-      { url: '/assets/fatia_fair/2025/fair-2025-helpdesk.jpg', caption: `FATIA Fair 2025 MSME & FaMeTN Help Desk`, objectPosition: 'center 38%' }
+      { url: '/assets/fatia_fair/2025/fair-2025-helpdesk.jpg', caption: `FATIA Fair 2025 MSME & FaMeTN Help Desk`, objectPosition: 'center 38%' },
+      { url: '/assets/fatia_fair/2025/fair-2025-bathsense-stall.jpg', caption: `FATIA Fair 2025 Exhibition Stall Showcase`, objectPosition: 'center top' },
+      { url: '/assets/fatia_fair/2025/fair-2025-dubai-nuts-stall.jpg', caption: `FATIA Fair 2025 Trade Pavilion`, objectPosition: 'center top' },
+      { url: '/assets/fatia_fair/2025/fair-2025-stall-visit.jpg', caption: `FATIA Fair 2025 Dignitaries Stall Visit`, objectPosition: 'center top' }
     ],
     2027: [
       { url: '/assets/fatia_fair/2027/fatia-fair-2027-poster.jpg', caption: `FATIA Fair 2027 - 7th Edition Mega Industrial Trade Expo`, fitContain: true }
