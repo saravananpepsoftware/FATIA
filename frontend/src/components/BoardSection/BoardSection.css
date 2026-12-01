@@ -62,19 +62,20 @@
   margin: 0 auto;
 }
 
+.board-exec-row.grid-cols-1 {
+  grid-template-columns: 1fr;
+  max-width: 453px;
+}
+
+.board-exec-row.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 906px;
+  gap: 42px 0;
+}
+
 .board-exec-row.grid-cols-3 {
   grid-template-columns: repeat(3, 1fr);
   max-width: 1360px;
-}
-
-.board-exec-row.grid-cols-4 {
-  grid-template-columns: repeat(4, 1fr);
-  max-width: 1480px;
-}
-
-.board-exec-row.grid-cols-multi {
-  grid-template-columns: repeat(4, 1fr);
-  max-width: 1480px;
   gap: 42px 0;
 }
 
@@ -89,10 +90,13 @@
 .board-exec-card {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   padding: 12px 18px;
   width: 100%;
-  justify-content: center;
+  max-width: 420px;
+  margin: 0 auto;
+  justify-content: flex-start;
+  box-sizing: border-box;
   transition: transform 0.25s ease;
 }
 
@@ -110,26 +114,21 @@
 /* Avatar Frame with Concentric Gold Ring & Dynamic Double Swoosh Ribbon */
 .board-exec-avatar-frame {
   position: relative;
-  width: 142px;
-  height: 142px;
+  width: 154px;
+  height: 154px;
   flex-shrink: 0;
   display: block;
 }
 
-.board-exec-row.grid-cols-3 .board-exec-avatar-frame {
-  width: 154px;
-  height: 154px;
-}
-
 .board-exec-gold-ring {
   position: absolute;
-  top: 5px;
-  left: 9px;
+  top: 6px;
+  left: 10px;
   z-index: 1;
-  width: 116px;
-  height: 116px;
+  width: 126px;
+  height: 126px;
   border-radius: 50%;
-  padding: 4px;
+  padding: 4.5px;
   background: linear-gradient(135deg, #FFF2B8 0%, #D8AF44 40%, #9E731C 80%, #E6C25B 100%);
   box-shadow: 0 5px 18px rgba(184, 134, 11, 0.28);
   display: flex;
@@ -137,14 +136,6 @@
   justify-content: center;
   box-sizing: border-box;
   transition: filter 0.2s ease, transform 0.2s ease;
-}
-
-.board-exec-row.grid-cols-3 .board-exec-gold-ring {
-  top: 6px;
-  left: 10px;
-  width: 126px;
-  height: 126px;
-  padding: 4.5px;
 }
 
 .board-exec-card:hover .board-exec-gold-ring {
@@ -155,15 +146,10 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 142px;
-  height: 142px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.board-exec-row.grid-cols-3 .board-exec-ribbon-svg {
   width: 154px;
   height: 154px;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .board-exec-avatar-img {
@@ -200,7 +186,7 @@
 }
 
 .board-exec-name {
-  font-size: 1.22rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: #700B1A;
   line-height: 1.25;
@@ -210,20 +196,12 @@
   overflow-wrap: break-word;
 }
 
-.board-exec-row.grid-cols-4 .board-exec-name {
-  font-size: 1.02rem;
-}
-
 .board-exec-designation {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: #374151;
-  line-height: 1.25;
+  line-height: 1.3;
   margin: 0 0 10px 0;
-}
-
-.board-exec-row.grid-cols-4 .board-exec-designation {
-  font-size: 0.90rem;
 }
 
 /* Phone Pill Link */
@@ -238,6 +216,7 @@
   box-shadow: 0 2px 6px rgba(184, 134, 11, 0.12);
   text-decoration: none;
   width: fit-content;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -263,27 +242,22 @@
 
 /* Responsive Breakpoints */
 @media (max-width: 1240px) {
-  .board-exec-row.grid-cols-4 {
+  .board-exec-row.grid-cols-3 {
     grid-template-columns: repeat(2, 1fr);
+    max-width: 906px;
     gap: 32px 0;
   }
-  .board-exec-row.grid-cols-multi {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px 0;
+  .board-exec-divider {
+    display: none;
   }
 }
 
 @media (max-width: 960px) {
-  .board-exec-row.grid-cols-3 {
+  .board-exec-row.grid-cols-3,
+  .board-exec-row.grid-cols-2,
+  .board-exec-row.grid-cols-1 {
     grid-template-columns: repeat(1, 1fr);
-    gap: 26px 0;
-  }
-  .board-exec-row.grid-cols-4 {
-    grid-template-columns: repeat(1, 1fr);
-    gap: 26px 0;
-  }
-  .board-exec-row.grid-cols-multi {
-    grid-template-columns: repeat(1, 1fr);
+    max-width: 453px;
     gap: 26px 0;
   }
   .board-exec-divider {
@@ -300,19 +274,19 @@
   .board-exec-name {
     font-size: 1.10rem;
   }
-  .board-exec-avatar-frame,
-  .board-exec-row.grid-cols-3 .board-exec-avatar-frame {
+  .board-exec-avatar-frame {
     width: 115px;
     height: 115px;
   }
-  .board-exec-gold-ring,
-  .board-exec-row.grid-cols-3 .board-exec-gold-ring {
-    width: 106px;
-    height: 106px;
+  .board-exec-gold-ring {
+    top: 5px;
+    left: 7px;
+    width: 94px;
+    height: 94px;
+    padding: 3.5px;
   }
-  .board-exec-crescent-svg,
-  .board-exec-row.grid-cols-3 .board-exec-crescent-svg {
-    width: 118px;
-    height: 42px;
+  .board-exec-ribbon-svg {
+    width: 115px;
+    height: 115px;
   }
 }

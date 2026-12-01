@@ -88,7 +88,7 @@ const BoardSection = ({ title, members = [] }) => {
   if (!members || members.length === 0) return null;
 
   const count = members.length;
-  const gridClass = count === 3 ? 'grid-cols-3' : count === 4 ? 'grid-cols-4' : 'grid-cols-multi';
+  const gridClass = count === 1 ? 'grid-cols-1' : count === 2 ? 'grid-cols-2' : 'grid-cols-3';
 
   return (
     <section className="board-section-luxury">
@@ -110,11 +110,7 @@ const BoardSection = ({ title, members = [] }) => {
           <BoardMemberItem
             key={idx}
             member={member}
-            isLastInRow={
-              count === 3
-                ? (idx + 1) % 3 === 0 || idx === members.length - 1
-                : (idx + 1) % 4 === 0 || idx === members.length - 1
-            }
+            isLastInRow={(idx + 1) % 3 === 0 || idx === members.length - 1}
           />
         ))}
       </div>

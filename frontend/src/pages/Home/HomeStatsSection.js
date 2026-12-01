@@ -83,7 +83,7 @@ const HomeStatsSection = () => {
               </svg>
             </div>
             <div className="stat-capsule-content">
-              <div className="stat-capsule-number">4000+</div>
+              <div className="stat-capsule-number">10,000+</div>
               <div className="stat-capsule-label">Business Enterprises</div>
             </div>
           </div>

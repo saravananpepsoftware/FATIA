@@ -3,6 +3,7 @@ export const membersData = [
   {
     id: 1,
     name: "ASSOCIATION OF ALL TEXTILES PROCESSORS",
+    logo: "/assets/members/atp-logo.jpg",
     headTable: {
       president: "N.PALANISAMY",
       presidentPhone: "99524 27283",
@@ -688,6 +689,7 @@ export const membersData = [
   {
     id: 58,
     name: "ERODE TVS VEEDHI VYAPARIGAL SANGAM",
+    logo: "/assets/members/erode-tvs-vvs-logo.jpg",
     headTable: {
       president: "K.ANBALAGAN",
       presidentPhone: "94430 44112",
