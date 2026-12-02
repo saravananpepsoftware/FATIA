@@ -152,14 +152,34 @@ export const boardData = {
   ],
   committeeChairmen: [
     {
+      position: "Chairman - Job Opportunity Committee",
+      name: "C. Balakrishnan",
+      image: "/assets/committee_chairmen/C.Balakrishnan, Job Oppurtunity Committee Chairman.jpg"
+    },
+    {
+      position: "Chairman - Pollution And Environment Committee",
+      name: "K.P. Sakthivel",
+      image: "/assets/committee_chairmen/K.P.Sakthivel, Pollution And Environment Committee Chairman.jpg"
+    },
+    {
       position: "Chairman - By-Law Amendment Regulation Committee",
       name: "Agni M. Rajesh",
       image: "/assets/committee_chairmen/Agni M.Rajesh, By-Law Amendment Regulation Committee Chairman.jpeg"
     },
     {
-      position: "Chairman - Job Opportunity Committee",
-      name: "C. Balakrishnan",
-      image: "/assets/committee_chairmen/C.Balakrishnan, Job Oppurtunity Committee Chairman.jpg"
+      position: "Chairman - Industrial Development Committee",
+      name: "M.R. Venkatachalam",
+      image: "/assets/committee_chairmen/M.R.Venkatachalam, Industrial Development Committee Chairman.png"
+    },
+    {
+      position: "Chairman - Taxation Committee",
+      name: "Sekar @ K. Muthusamy",
+      image: "/assets/committee_chairmen/Sekar@K.Muthusamy, Taxation Committee Chairman.jpg"
+    },
+    {
+      position: "Chairman - Fund Raising Committee",
+      name: "S. Senguttuvan",
+      image: "/assets/committee_chairmen/S.Senguttuvan, Fund Raising Committee Chairman.jpg"
     },
     {
       position: "Chairman - Building Maintenance Committee",
@@ -172,29 +192,14 @@ export const boardData = {
       image: "/assets/committee_chairmen/C.Lakshmanan, Membership Development Committee.jpeg"
     },
     {
-      position: "Chairman - Industrial Development Committee",
-      name: "M.R. Venkatachalam",
-      image: "/assets/committee_chairmen/M.R.Venkatachalam, Industrial Development Committee Chairman.png"
-    },
-    {
-      position: "Chairman - Public Relation Committee",
-      name: "N. Nagarajan",
-      image: "/assets/committee_chairmen/N.Nagarajan, Public Relation Committee Chairman.jpg"
-    },
-    {
       position: "Chairman - Textile Development Committee",
       name: "R. Praveen Kumar",
       image: "/assets/committee_chairmen/R.Praveen Kumar, Textile Development Committee Chairman.jpeg"
     },
     {
-      position: "Chairman - Fund Raising Committee",
-      name: "S. Senguttuvan",
-      image: "/assets/committee_chairmen/S.Senguttuvan, Fund Raising Committee Chairman.jpg"
-    },
-    {
-      position: "Chairman - Taxation Committee",
-      name: "Sekar @ K. Muthusamy",
-      image: "/assets/committee_chairmen/Sekar@K.Muthusamy, Taxation Committee Chairman.jpg"
+      position: "Chairman - Public Relation Committee",
+      name: "N. Nagarajan",
+      image: "/assets/committee_chairmen/N.Nagarajan, Public Relation Committee Chairman.jpg"
     },
     {
       position: "Chairman - IT Wing",
