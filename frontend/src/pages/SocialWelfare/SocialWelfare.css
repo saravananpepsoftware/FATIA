@@ -688,27 +688,10 @@
   .welfare-badge-row.right-align,
   .welfare-item-title-ta.right-align,
   .welfare-item-title-en.right-align,
-  .welfare-contrib-pill-box {
-    flex-wrap: wrap;
-    max-width: 100%;
-    border-radius: 16px;
-    padding: 6px 10px;
-    gap: 6px;
-  }
-
   .welfare-contrib-pill-box.right-align {
     text-align: left;
     justify-content: flex-start;
     margin-left: 0;
-  }
-
-  .contrib-badge {
-    white-space: normal;
-    word-break: break-word;
-    font-size: 12.5px;
-    line-height: 1.35;
-    border-radius: 12px;
-    text-align: left;
   }
 
   .welfare-image-box {
