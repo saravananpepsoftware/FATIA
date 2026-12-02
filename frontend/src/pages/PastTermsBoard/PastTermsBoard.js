@@ -279,16 +279,14 @@ const PastTermsBoard = () => {
           {/* Term-wise Sections */}
           <div className="past-terms-list-luxury">
             {displayedTerms.map((termGroup) => {
-              const termNum = termGroup.originalIdx + 1;
               const count = termGroup.members.length;
               return (
                 <section key={termGroup.originalIdx} className="past-term-section-luxury">
                   {/* Term Header */}
                   <div className="past-term-header-luxury">
-                    <div className="past-term-num-badge">TERM {termNum}</div>
-                    <h2 className="past-term-title-luxury">{termGroup.termTitle}</h2>
+                    <h2 className="past-term-title-luxury">FATIA Board Members ({termGroup.termTitle})</h2>
                     <p className="past-term-desc-luxury">
-                      Executive Leadership Table for {termGroup.termTitle} of FATIA Erode District.
+                      Executive Leadership for Term {termGroup.termTitle} of FATIA Erode District.
                     </p>
                     <div className="past-term-underline" aria-hidden="true" />
                   </div>

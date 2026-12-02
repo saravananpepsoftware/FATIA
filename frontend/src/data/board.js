@@ -209,24 +209,32 @@ export const boardData = {
   ],
   pastTerms: [
     {
-      termTitle: "FATIA 1st Term Board Members",
+      termTitle: "1999 - 2002",
       members: [
-        { name: "R.S. Nataraja Muthaliyar", position: "Founder President", positionTamil: "நிறுவனத் தலைவர்", image: "/assets/fair_committee/R.S. Nataraja Muthaliyar.jpg" },
-        { name: "C. Krishna Moorthy", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/C.KrishnaMoorthy-GeneralSecretary.jpg" },
-        { name: "A.K. Shanmuga Sundaram", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/S.A.Shanmugasundaram-Vice President.jpg" },
+        { name: "R.S. Nataraja Mudaliar", position: "President", positionTamil: "தலைவர்", image: "/assets/fair_committee/R.S. Nataraja Muthaliyar.jpg" },
+        { name: "C. Krishnamoorthy", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/C.KrishnaMoorthy-GeneralSecretary.jpg" },
+        { name: "A.K. Shanmugasundaram", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/S.A.Shanmugasundaram-Vice President.jpg" },
         { name: "R.M. Devaraja", position: "Treasurer", positionTamil: "பொருளாளர்", image: "/assets/board/Mr.R.M.Devaraja.jpeg" }
       ]
     },
     {
-      termTitle: "FATIA 2nd Term Board Members",
+      termTitle: "2002 - 2005",
       members: [
-        { name: "R.S. Nataraja Muthaliyar", position: "President", positionTamil: "தலைவர்", image: "/assets/fair_committee/R.S. Nataraja Muthaliyar.jpg" },
+        { name: "R.S. Nataraja Mudaliar", position: "President", positionTamil: "தலைவர்", image: "/assets/fair_committee/R.S. Nataraja Muthaliyar.jpg" },
+        { name: "C. Krishnamoorthy", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/C.KrishnaMoorthy-GeneralSecretary.jpg" },
+        { name: "R.M. Devaraja", position: "Treasurer", positionTamil: "பொருளாளர்", image: "/assets/board/Mr.R.M.Devaraja.jpeg" }
+      ]
+    },
+    {
+      termTitle: "2005 - 2008",
+      members: [
+        { name: "R.S. Nataraja Mudaliar", position: "President", positionTamil: "தலைவர்", image: "/assets/fair_committee/R.S. Nataraja Muthaliyar.jpg" },
         { name: "N. Sivanesan", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/N.Sivanesan.jpg" },
         { name: "R.M. Devaraja", position: "Treasurer", positionTamil: "பொருளாளர்", image: "/assets/board/Mr.R.M.Devaraja.jpeg" }
       ]
     },
     {
-      termTitle: "FATIA 3rd Term Board Members",
+      termTitle: "2008 - 2011",
       members: [
         { name: "N. Sivanesan", position: "President", positionTamil: "தலைவர்", image: "/assets/board/N.Sivanesan.jpg" },
         { name: "T. Jagadeesan", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/T.Jagadeesan-Immediate Past President.jpg" },
@@ -234,7 +242,7 @@ export const boardData = {
       ]
     },
     {
-      termTitle: "FATIA 4th Term Board Members",
+      termTitle: "2011 - 2013",
       members: [
         { name: "N. Sivanesan", position: "President", positionTamil: "தலைவர்", image: "/assets/board/N.Sivanesan.jpg" },
         { name: "V.K. Rajamanickam", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/V.K.Rajamanickam-President.jpg" },
@@ -242,7 +250,15 @@ export const boardData = {
       ]
     },
     {
-      termTitle: "FATIA 5th Term Board Members",
+      termTitle: "2013 - 2017",
+      members: [
+        { name: "N. Sivanesan", position: "President", positionTamil: "தலைவர்", image: "/assets/board/N.Sivanesan.jpg" },
+        { name: "V.K. Rajamanickam", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/V.K.Rajamanickam-President.jpg" },
+        { name: "V.K. Kumarasamy", position: "Treasurer", positionTamil: "பொருளாளர்" }
+      ]
+    },
+    {
+      termTitle: "2017 - 2020",
       members: [
         { name: "T. Jagadeesan", position: "President", positionTamil: "தலைவர்", image: "/assets/board/T.Jagadeesan-Immediate Past President.jpg" },
         { name: "C. Balakrishnan", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/fair_committee/C.Balakrishnan-Chairman, Job Oppurtunity Committee.jpg" },
@@ -250,7 +266,15 @@ export const boardData = {
       ]
     },
     {
-      termTitle: "FATIA 6th Term Board Members",
+      termTitle: "2022 - 2025",
+      members: [
+        { name: "V.K. Rajamanickam", position: "President", positionTamil: "தலைவர்", image: "/assets/board/V.K.Rajamanickam-President.jpg" },
+        { name: "P. Ravichandran", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/P.Ravichandran-General Secretary.jpg" },
+        { name: "R. Muruganantham", position: "Treasurer", positionTamil: "பொருளாளர்", image: "/assets/board/R.Muruganandam- Treasurer.jpg" }
+      ]
+    },
+    {
+      termTitle: "2025 - 2028",
       members: [
         { name: "V.K. Rajamanickam", position: "President", positionTamil: "தலைவர்", image: "/assets/board/V.K.Rajamanickam-President.jpg" },
         { name: "P. Ravichandran", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/P.Ravichandran-General Secretary.jpg" },

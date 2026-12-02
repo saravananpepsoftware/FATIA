@@ -309,6 +309,9 @@ export const getFairDataByYear = (year) => {
       { url: '/assets/fatia_fair/2023/fair-2023-asianpaints-stall.jpg', caption: `FATIA Fair 2023 Stall Award Presentation` }
     ],
     2025: [
+      { url: '/assets/fatia_fair/2025/fair-2025-pooja-1.jpg', caption: `FATIA Fair 2025 Inaugural Pooja Ceremony`, objectPosition: 'center 30%' },
+      { url: '/assets/fatia_fair/2025/fair-2025-pooja-2.jpg', caption: `FATIA Fair 2025 Temple Prayer & Blessings`, objectPosition: 'center 25%' },
+      { url: '/assets/fatia_fair/2025/fair-2025-pooja-3.jpg', caption: `FATIA Fair 2025 Committee Members Gathering`, objectPosition: 'center 25%' },
       { url: '/assets/fatia_fair/2025/fair-2025-inauguration.jpg', caption: `FATIA Fair 2025 Lamp Lighting Inauguration`, objectPosition: 'center top' },
       { url: '/assets/fatia_fair/2025/fair-2025-helpdesk.jpg', caption: `FATIA Fair 2025 MSME & FaMeTN Help Desk`, objectPosition: 'center 38%' },
       { url: '/assets/fatia_fair/2025/fair-2025-bathsense-stall.jpg', caption: `FATIA Fair 2025 Exhibition Stall Showcase`, objectPosition: 'center top' },

@@ -617,9 +617,15 @@
    ========================================================== */
 @media (max-width: 1140px) {
   .hero-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 50px;
     padding-top: 20px;
+  }
+
+  .hero-text-column,
+  .hero-visual-column {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .hero-text-column {
@@ -669,6 +675,7 @@
 
   .orbit-stage-wrapper {
     width: 380px;
+    max-width: 100%;
     height: 380px;
     transform: scale(0.82);
     transform-origin: center center;
@@ -701,7 +708,7 @@
   }
 
   .orbit-stage-wrapper {
-    transform: scale(0.72);
+    transform: scale(0.64);
   }
 
   .hero-cta-button-group {
