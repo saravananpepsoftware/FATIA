@@ -213,7 +213,7 @@ export const boardData = {
       members: [
         { name: "R.S. Nataraja Mudaliar", position: "President", positionTamil: "தலைவர்", image: "/assets/fair_committee/R.S. Nataraja Muthaliyar.jpg" },
         { name: "C. Krishnamoorthy", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/C.KrishnaMoorthy-GeneralSecretary.jpg" },
-        { name: "A.K. Shanmugasundaram", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/S.A.Shanmugasundaram-Vice President.jpg" },
+        { name: "A.K. Shanmugasundaram", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/A.K.Shanmugasundaram-GeneralSecretary.jpg" },
         { name: "R.M. Devaraja", position: "Treasurer", positionTamil: "பொருளாளர்", image: "/assets/board/Mr.R.M.Devaraja.jpeg" }
       ]
     },
@@ -246,7 +246,7 @@ export const boardData = {
       members: [
         { name: "N. Sivanesan", position: "President", positionTamil: "தலைவர்", image: "/assets/board/N.Sivanesan.jpg" },
         { name: "V.K. Rajamanickam", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/V.K.Rajamanickam-President.jpg" },
-        { name: "V.K. Kumarasamy", position: "Treasurer", positionTamil: "பொருளாளர்" }
+        { name: "V.K. Kumarasamy", position: "Treasurer", positionTamil: "பொருளாளர்", image: "/assets/board/V.K.Kumarasamy-Treasurer.jpg" }
       ]
     },
     {
@@ -254,7 +254,7 @@ export const boardData = {
       members: [
         { name: "N. Sivanesan", position: "President", positionTamil: "தலைவர்", image: "/assets/board/N.Sivanesan.jpg" },
         { name: "V.K. Rajamanickam", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/V.K.Rajamanickam-President.jpg" },
-        { name: "V.K. Kumarasamy", position: "Treasurer", positionTamil: "பொருளாளர்" }
+        { name: "V.K. Kumarasamy", position: "Treasurer", positionTamil: "பொருளாளர்", image: "/assets/board/V.K.Kumarasamy-Treasurer.jpg" }
       ]
     },
     {

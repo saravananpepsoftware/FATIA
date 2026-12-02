@@ -10,63 +10,6 @@ const seminarYears = [2026];
 
 const seminarMonthConfigs = [
   {
-    month: 'February',
-    photos: [
-      '/assets/2026 events/2 feb event/0021.JPG',
-      '/assets/2026 events/2 feb event/SCP_9893.JPG',
-      '/assets/2026 events/2 feb event/SCP_9939.JPG',
-      '/assets/2026 events/2 feb event/SCP_9958.JPG'
-    ]
-  },
-  {
-    month: 'March',
-    photos: [
-      '/assets/2026 events/3 march event/IMG_1597.JPG',
-      '/assets/2026 events/3 march event/IMG_1611.JPG',
-      '/assets/2026 events/3 march event/IMG_1640.JPG',
-      '/assets/2026 events/3 march event/IMG_1839.JPG'
-    ]
-  },
-  {
-    month: 'April',
-    photos: [
-      '/assets/2026 events/4 april/SCP_5961.JPG',
-      '/assets/2026 events/4 april/SCP_6047.JPG',
-      '/assets/2026 events/4 april/SCP_6083.JPG',
-      '/assets/2026 events/4 april/SCP_6109.JPG'
-    ]
-  },
-  {
-    month: 'June',
-    photos: [
-      '/assets/2026 events/6 June/IMG_6954.JPG',
-      '/assets/2026 events/6 June/IMG_7093.JPG',
-      '/assets/2026 events/6 June/IMG_7102.JPG',
-      '/assets/2026 events/6 June/IMG_7114.JPG',
-      '/assets/2026 events/6 June/IMG_7163.JPG'
-    ]
-  },
-  {
-    month: 'July',
-    photos: [
-      '/assets/2026 events/7 July/IMG_6898.JPG',
-      '/assets/2026 events/7 July/IMG_7030.JPG',
-      '/assets/2026 events/7 July/IMG_7050.JPG',
-      '/assets/2026 events/7 July/IMG_7069.JPG',
-      '/assets/2026 events/7 July/IMG_7182.JPG'
-    ]
-  },
-  {
-    month: 'August',
-    photos: [
-      '/assets/2026 events/8 August/IMG_7942.JPG',
-      '/assets/2026 events/8 August/IMG_8016.JPG',
-      '/assets/2026 events/8 August/IMG_8018.JPG',
-      '/assets/2026 events/8 August/IMG_8035.JPG',
-      '/assets/2026 events/8 August/IMG_8040.JPG'
-    ]
-  },
-  {
     month: 'September',
     photos: [
       '/assets/2026 events/9 Septemper/IMG_0017.JPG',

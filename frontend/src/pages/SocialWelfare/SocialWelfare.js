@@ -515,16 +515,8 @@ const SocialWelfare = () => {
                 {/* LEFT SIDE */}
                 <div className="timeline-col col-left">
                   {isOdd ? (
-                    /* ODD ROW: Left side contains Image on left + Details on right */
+                    /* ODD ROW: Left side contains Details (right-aligned) */
                     <div className="odd-left-wrapper">
-                      <div className="welfare-image-box shape-odd">
-                        <img
-                          src={item.image}
-                          alt={item.titleEn}
-                          className="welfare-card-img"
-                          loading="lazy"
-                        />
-                      </div>
                       <div className="welfare-info-block">
                         <div className="welfare-badge-row">
                           <span className="welfare-date-pill">
@@ -586,7 +578,7 @@ const SocialWelfare = () => {
                       )}
                     </div>
                   ) : (
-                    /* EVEN ROW: Right side contains Description on left + Image on right */
+                    /* EVEN ROW: Right side contains Description */
                     <div className="even-right-wrapper">
                       <div className="even-right-text-col">
                         <p className="welfare-full-desc">{item.description}</p>
@@ -599,14 +591,6 @@ const SocialWelfare = () => {
                             <strong>நேரடி ஒப்படைப்பு / பயனாளி:</strong> {item.recipient}
                           </div>
                         )}
-                      </div>
-                      <div className="welfare-image-box shape-even">
-                        <img
-                          src={item.image}
-                          alt={item.titleEn}
-                          className="welfare-card-img"
-                          loading="lazy"
-                        />
                       </div>
                     </div>
                   )}
