@@ -204,7 +204,7 @@ export const boardData = {
     {
       position: "Chairman - IT Wing",
       name: "R. Manokar",
-      image: "/assets/committee_chairmen/manokar rmbf rooster sheet photo.JPG"
+      image: "/assets/committee_chairmen/r_manokar_it_wing.jpg"
     }
   ],
   pastTerms: [
