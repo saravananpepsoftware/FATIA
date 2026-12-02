@@ -6,28 +6,120 @@ import './IndustrialSeminar.css';
 // TEMPLATE DATA: Industrial Seminars & Technical Workshops (By Year)
 // Replace photo, title, date, venue, speaker, and summary with real event data.
 // ============================================================================
-const seminarYears = [2027, 2025, 2023, 2018, 2016, 2015, 2013];
+const seminarYears = [2026];
+
+const seminarMonthConfigs = [
+  {
+    month: 'February',
+    photos: [
+      '/assets/2026 events/2 feb event/0021.JPG',
+      '/assets/2026 events/2 feb event/SCP_9893.JPG',
+      '/assets/2026 events/2 feb event/SCP_9939.JPG',
+      '/assets/2026 events/2 feb event/SCP_9958.JPG'
+    ]
+  },
+  {
+    month: 'March',
+    photos: [
+      '/assets/2026 events/3 march event/IMG_1597.JPG',
+      '/assets/2026 events/3 march event/IMG_1611.JPG',
+      '/assets/2026 events/3 march event/IMG_1640.JPG',
+      '/assets/2026 events/3 march event/IMG_1839.JPG'
+    ]
+  },
+  {
+    month: 'April',
+    photos: [
+      '/assets/2026 events/4 april/SCP_5961.JPG',
+      '/assets/2026 events/4 april/SCP_6047.JPG',
+      '/assets/2026 events/4 april/SCP_6083.JPG',
+      '/assets/2026 events/4 april/SCP_6109.JPG'
+    ]
+  },
+  {
+    month: 'June',
+    photos: [
+      '/assets/2026 events/6 June/IMG_6954.JPG',
+      '/assets/2026 events/6 June/IMG_7093.JPG',
+      '/assets/2026 events/6 June/IMG_7102.JPG',
+      '/assets/2026 events/6 June/IMG_7114.JPG',
+      '/assets/2026 events/6 June/IMG_7163.JPG'
+    ]
+  },
+  {
+    month: 'July',
+    photos: [
+      '/assets/2026 events/7 July/IMG_6898.JPG',
+      '/assets/2026 events/7 July/IMG_7030.JPG',
+      '/assets/2026 events/7 July/IMG_7050.JPG',
+      '/assets/2026 events/7 July/IMG_7069.JPG',
+      '/assets/2026 events/7 July/IMG_7182.JPG'
+    ]
+  },
+  {
+    month: 'August',
+    photos: [
+      '/assets/2026 events/8 August/IMG_7942.JPG',
+      '/assets/2026 events/8 August/IMG_8016.JPG',
+      '/assets/2026 events/8 August/IMG_8018.JPG',
+      '/assets/2026 events/8 August/IMG_8035.JPG',
+      '/assets/2026 events/8 August/IMG_8040.JPG'
+    ]
+  },
+  {
+    month: 'September',
+    photos: [
+      '/assets/2026 events/9 Septemper/IMG_0017.JPG',
+      '/assets/2026 events/9 Septemper/IMG_0018.JPG',
+      '/assets/2026 events/9 Septemper/IMG_0019.JPG',
+      '/assets/2026 events/9 Septemper/IMG_0045.JPG',
+      '/assets/2026 events/9 Septemper/IMG_0047.JPG'
+    ]
+  },
+  {
+    month: 'October',
+    photos: [
+      '/assets/2026 events/10 October event/IMG_8092.JPG',
+      '/assets/2026 events/10 October event/IMG_8115.JPG',
+      '/assets/2026 events/10 October event/IMG_8140.JPG',
+      '/assets/2026 events/10 October event/IMG_8152.JPG',
+      '/assets/2026 events/10 October event/IMG_8217.JPG'
+    ]
+  },
+  {
+    month: 'November',
+    photos: [
+      '/assets/2026 events/11 November event/SCP_5075.JPG',
+      '/assets/2026 events/11 November event/SCP_5168.JPG',
+      '/assets/2026 events/11 November event/SCP_5172.JPG',
+      '/assets/2026 events/11 November event/SCP_5210.JPG',
+      '/assets/2026 events/11 November event/SCP_5267.JPG'
+    ]
+  }
+];
 
 const seminarWorkshops = seminarYears.flatMap((year) =>
-  [1, 2, 3].map((eventNum) => ({
-    id: `seminar-${year}-${eventNum}`,
+  seminarMonthConfigs.map((cfg, idx) => ({
+    id: `seminar-${year}-${idx + 1}`,
     year,
-    eventNumber: eventNum,
+    month: cfg.month,
     category: 'Industrial Seminar',
-    nameTa: `தொழில் கருத்தரங்கு ${year} - நிகழ்வு ${eventNum}`,
-    name: `FATIA Industrial Seminar ${year} — Event ${eventNum}`,
-    date: `${year} (Date TBA)`,
+    nameTa: `தொழில் கருத்தரங்கு — ${cfg.month} ${year}`,
+    name: `FATIA Industrial Seminar — ${cfg.month} ${year}`,
+    date: `${cfg.month} ${year}`,
     venue: 'Erode District, Tamil Nadu',
     speaker: 'Industry Experts & Keynote Speakers',
-    summary: `Template content for ${year} Event ${eventNum}. Event details, speaker highlights, and photographs will be updated here.`,
-    photo: ''
+    summary: `Highlights and sessions from the ${cfg.month} ${year} FATIA Industrial Seminar & Technical Workshop.`,
+    photos: cfg.photos,
+    photo: cfg.photos[0] || ''
   }))
 );
 
 const IndustrialSeminar = () => {
-  // Year Tab & Slideshow State
+  // Year Tab, Month Tab & Photo Slideshow State
   const [selectedYear, setSelectedYear] = useState(seminarYears[0]);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [selectedWorkshopModal, setSelectedWorkshopModal] = useState(null);
 
@@ -35,41 +127,45 @@ const IndustrialSeminar = () => {
 
   const tabWorkshops = seminarWorkshops.filter((item) => item.year === selectedYear);
 
-  // Active workshop item (when items exist)
+  // Active month workshop item
   const currentWorkshop =
     tabWorkshops.length > 0 ? tabWorkshops[activeSlide] || tabWorkshops[0] : null;
+  const currentPhotos = currentWorkshop?.photos?.length ? currentWorkshop.photos : [];
+  const currentPhotoSrc = currentPhotos[activePhotoIndex] || currentWorkshop?.photo || '';
 
-  // Navigate Slideshow
-  const nextSlide = useCallback(() => {
-    if (tabWorkshops.length === 0) return;
-    setActiveSlide((prev) => (prev + 1) % tabWorkshops.length);
-  }, [tabWorkshops.length]);
+  // Navigate Photo Slideshow inside the active month
+  const nextPhoto = useCallback(() => {
+    if (currentPhotos.length <= 1) return;
+    setActivePhotoIndex((prev) => (prev + 1) % currentPhotos.length);
+  }, [currentPhotos.length]);
 
-  const prevSlide = useCallback(() => {
-    if (tabWorkshops.length === 0) return;
-    setActiveSlide((prev) => (prev - 1 + tabWorkshops.length) % tabWorkshops.length);
-  }, [tabWorkshops.length]);
+  const prevPhoto = useCallback(() => {
+    if (currentPhotos.length <= 1) return;
+    setActivePhotoIndex((prev) => (prev - 1 + currentPhotos.length) % currentPhotos.length);
+  }, [currentPhotos.length]);
 
-  const goToSlide = (index) => {
+  const goToMonthTab = (index) => {
     setActiveSlide(index);
+    setActivePhotoIndex(0);
   };
 
   const handleYearTabClick = (year) => {
     setSelectedYear(year);
     setActiveSlide(0);
+    setActivePhotoIndex(0);
   };
 
-  // Auto-play slideshow timer
+  // Auto-play slideshow timer across photos of the selected month
   useEffect(() => {
-    if (isPlaying && tabWorkshops.length > 1) {
+    if (isPlaying && currentPhotos.length > 1) {
       timerRef.current = setInterval(() => {
-        nextSlide();
-      }, 5000);
+        nextPhoto();
+      }, 2000);
     }
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPlaying, nextSlide, tabWorkshops.length]);
+  }, [isPlaying, nextPhoto, currentPhotos.length]);
 
   return (
     <PageContainer className="seminar-page-root">
@@ -126,22 +222,22 @@ const IndustrialSeminar = () => {
                   key={ev.id}
                   type="button"
                   className={`seminar-event-subtab-btn ${idx === activeSlide ? 'active' : ''}`}
-                  onClick={() => goToSlide(idx)}
+                  onClick={() => goToMonthTab(idx)}
                 >
-                  {`Event ${ev.eventNumber}`}
+                  {`${ev.month} Event`}
                 </button>
               ))}
             </div>
           )}
 
           <div className="slideshow-main-card">
-            {/* Left Column: Workshop Photo Frame */}
+            {/* Left Column: Workshop Photo Slideshow Frame */}
             <div className="slideshow-photo-container">
-              {currentWorkshop.photo ? (
+              {currentPhotoSrc ? (
                 <img
-                  key={currentWorkshop.id}
-                  src={currentWorkshop.photo}
-                  alt={currentWorkshop.name}
+                  key={`${currentWorkshop.id}-${activePhotoIndex}`}
+                  src={currentPhotoSrc}
+                  alt={`${currentWorkshop.name} — Slide ${activePhotoIndex + 1}`}
                   className="slideshow-photo-img"
                 />
               ) : (
@@ -167,34 +263,51 @@ const IndustrialSeminar = () => {
               </div>
 
               {/* Slideshow Arrow Navigation on photo */}
-              <button
-                type="button"
-                className="slideshow-nav-btn prev-btn"
-                onClick={prevSlide}
-                aria-label="Previous Workshop"
-                title="Previous Workshop"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                className="slideshow-nav-btn next-btn"
-                onClick={nextSlide}
-                aria-label="Next Workshop"
-                title="Next Workshop"
-              >
-                ›
-              </button>
+              {currentPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="slideshow-nav-btn prev-btn"
+                    onClick={prevPhoto}
+                    aria-label="Previous Photo"
+                    title="Previous Photo"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    className="slideshow-nav-btn next-btn"
+                    onClick={nextPhoto}
+                    aria-label="Next Photo"
+                    title="Next Photo"
+                  >
+                    ›
+                  </button>
+
+                  {/* Slide Dots */}
+                  <div className="seminar-photo-dots">
+                    {currentPhotos.map((_, pIdx) => (
+                      <button
+                        key={pIdx}
+                        type="button"
+                        aria-label={`View photo ${pIdx + 1}`}
+                        className={`seminar-photo-dot ${pIdx === activePhotoIndex ? 'active' : ''}`}
+                        onClick={() => setActivePhotoIndex(pIdx)}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
 
-            {/* Right Column: Workshop Details that update IN SYNC with photo */}
+            {/* Right Column: Workshop Details that update IN SYNC with month */}
             <div className="slideshow-details-container">
               <div className="slideshow-meta-header">
                 <span className="slideshow-category-badge">
                   {currentWorkshop.category}
                 </span>
                 <span className="slideshow-counter">
-                  {String(activeSlide + 1).padStart(2, '0')} / {String(tabWorkshops.length).padStart(2, '0')}
+                  Photo {String(activePhotoIndex + 1).padStart(2, '0')} / {String(Math.max(currentPhotos.length, 1)).padStart(2, '0')}
                 </span>
               </div>
 
