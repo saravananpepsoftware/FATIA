@@ -266,15 +266,15 @@ export const boardData = {
       ]
     },
     {
-      termTitle: "2022 - 2025",
+      termTitle: "2020 - 2022",
       members: [
-        { name: "V.K. Rajamanickam", position: "President", positionTamil: "தலைவர்", image: "/assets/board/V.K.Rajamanickam-President.jpg" },
-        { name: "P. Ravichandran", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/P.Ravichandran-General Secretary.jpg" },
-        { name: "R. Muruganantham", position: "Treasurer", positionTamil: "பொருளாளர்", image: "/assets/board/R.Muruganandam- Treasurer.jpg" }
+        { name: "T. Jagadeesan", position: "President", positionTamil: "தலைவர்", image: "/assets/board/T.Jagadeesan-Immediate Past President.jpg" },
+        { name: "C. Balakrishnan", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/fair_committee/C.Balakrishnan-Chairman, Job Oppurtunity Committee.jpg" },
+        { name: "C. Duraisamy", position: "Treasurer", positionTamil: "பொருளாளர்", image: "/assets/fair_committee/C.Doraisamy-Advisor.jpg" }
       ]
     },
     {
-      termTitle: "2025 - 2028",
+      termTitle: "2022 - 2025",
       members: [
         { name: "V.K. Rajamanickam", position: "President", positionTamil: "தலைவர்", image: "/assets/board/V.K.Rajamanickam-President.jpg" },
         { name: "P. Ravichandran", position: "General Secretary", positionTamil: "பொதுச் செயலாளர்", image: "/assets/board/P.Ravichandran-General Secretary.jpg" },
