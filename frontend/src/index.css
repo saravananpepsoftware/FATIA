@@ -23,7 +23,7 @@
   --gradient-gold-subtle: linear-gradient(135deg, rgba(176, 141, 87, 0.12) 0%, rgba(236, 231, 223, 0.3) 100%);
   --gradient-hero: linear-gradient(180deg, #FFFFFF 0%, #F8F6F2 100%);
 
-  --font-family-base: 'Inter', 'Manrope', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-base: 'Plus Jakarta Sans', 'Mukta Malar', 'Inter', 'Manrope', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -70,4 +70,27 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+.route-loading-fallback {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.route-loading-fallback::after {
+  content: '';
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid rgba(176, 141, 87, 0.22);
+  border-top-color: #B08D57;
+  animation: routeSpin 0.65s linear infinite;
+}
+
+@keyframes routeSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import Phone3DCanvas from './Phone3DCanvas';
+import React, { Suspense, lazy, useState } from 'react';
 import './Contact.css';
+
+const Phone3DCanvas = lazy(() => import('./Phone3DCanvas'));
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -225,7 +226,9 @@ const Contact = () => {
             {/* Right Column: 3D Animated Vintage Rotary Phone */}
             <div className="contact-right-col">
               <div className="contact-3d-wrapper">
-                <Phone3DCanvas />
+                <Suspense fallback={<div className="phone-3d-canvas-container" />}>
+                  <Phone3DCanvas />
+                </Suspense>
               </div>
             </div>
           </div>

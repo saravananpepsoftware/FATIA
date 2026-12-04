@@ -46,6 +46,8 @@ const Events = () => {
                       src={event.photo}
                       alt={event.name}
                       className="upcoming-card-img"
+                      loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         e.target.style.display = 'none';
                         if (e.target.nextSibling) {

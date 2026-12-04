@@ -18,6 +18,8 @@ const BoardMemberItem = ({ member, isLastInRow }) => {
                 src={member.image}
                 alt={nameEnglish}
                 className="board-exec-avatar-img"
+                loading="lazy"
+                decoding="async"
                 onError={() => setImgError(true)}
               />
             ) : (
@@ -30,30 +32,12 @@ const BoardMemberItem = ({ member, isLastInRow }) => {
             )}
           </div>
 
-          {/* Dynamic Ribbon Swoosh Accent */}
+          {/* Dynamic Ribbon Swoosh Accent (references shared SVG gradients) */}
           <svg className="board-exec-ribbon-svg" viewBox="0 0 154 154" aria-hidden="true">
-            <defs>
-              <linearGradient id="boardGoldRibbonGrad" x1="0%" y1="30%" x2="100%" y2="70%">
-                <stop offset="0%" stopColor="#E6C25B" />
-                <stop offset="40%" stopColor="#FFF6CC" />
-                <stop offset="70%" stopColor="#C89B2B" />
-                <stop offset="100%" stopColor="#8A5A12" />
-              </linearGradient>
-              <linearGradient id="boardMaroonRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#4D0612" />
-                <stop offset="30%" stopColor="#7D0C1E" />
-                <stop offset="65%" stopColor="#A8152E" />
-                <stop offset="100%" stopColor="#4D0612" />
-              </linearGradient>
-              <filter id="boardRibbonShadow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" floodColor="#330008" floodOpacity="0.32" />
-              </filter>
-            </defs>
             {/* Outer Maroon Ribbon Swirl under bottom and curving up to the right */}
             <path
               d="M 32 108 C 45 133, 72 144, 102 140 C 122 135, 138 120, 146 102 C 141 116, 126 129, 104 133 C 78 136, 52 127, 32 108 Z"
               fill="url(#boardMaroonRibbonGrad)"
-              filter="url(#boardRibbonShadow)"
             />
             {/* Inner Gold Swirl hugging along the lower edge of the ring */}
             <path
@@ -92,6 +76,22 @@ const BoardSection = ({ title, members = [] }) => {
 
   return (
     <section className="board-section-luxury">
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <defs>
+          <linearGradient id="boardGoldRibbonGrad" x1="0%" y1="30%" x2="100%" y2="70%">
+            <stop offset="0%" stopColor="#E6C25B" />
+            <stop offset="40%" stopColor="#FFF6CC" />
+            <stop offset="70%" stopColor="#C89B2B" />
+            <stop offset="100%" stopColor="#8A5A12" />
+          </linearGradient>
+          <linearGradient id="boardMaroonRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#4D0612" />
+            <stop offset="30%" stopColor="#7D0C1E" />
+            <stop offset="65%" stopColor="#A8152E" />
+            <stop offset="100%" stopColor="#4D0612" />
+          </linearGradient>
+        </defs>
+      </svg>
       {/* Centered Heading with Group Icon and Fading Gold Accent Lines */}
       <div className="board-section-header-luxury">
         <span className="board-header-line left" />

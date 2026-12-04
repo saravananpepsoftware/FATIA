@@ -89,6 +89,8 @@ const AssociationPortals = () => {
             src="/assets/erode-landmark.png"
             alt="Erode Landmark"
             className="portals-landmark-img"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -344,6 +346,7 @@ const AssociationPortals = () => {
                   alt={portal.title}
                   className="mobile-card-photo"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 

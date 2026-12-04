@@ -98,15 +98,37 @@ const IndustrialSeminar = () => {
     setActivePhotoIndex(0);
   };
 
-  // Auto-play slideshow timer across photos of the selected month
+  // Auto-play slideshow timer across photos of the selected month (pauses when tab is hidden)
   useEffect(() => {
-    if (isPlaying && currentPhotos.length > 1) {
+    if (!isPlaying || currentPhotos.length <= 1) return;
+
+    const startTimer = () => {
+      if (timerRef.current || document.hidden) return;
       timerRef.current = setInterval(() => {
         nextPhoto();
       }, 2000);
-    }
+    };
+
+    const handleVisibility = () => {
+      if (document.hidden) {
+        if (timerRef.current) {
+          clearInterval(timerRef.current);
+          timerRef.current = null;
+        }
+      } else {
+        startTimer();
+      }
+    };
+
+    startTimer();
+    document.addEventListener('visibilitychange', handleVisibility);
+
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, [isPlaying, nextPhoto, currentPhotos.length]);
 
@@ -178,10 +200,10 @@ const IndustrialSeminar = () => {
             <div className="slideshow-photo-container">
               {currentPhotoSrc ? (
                 <img
-                  key={`${currentWorkshop.id}-${activePhotoIndex}`}
                   src={currentPhotoSrc}
                   alt={`${currentWorkshop.name} — Slide ${activePhotoIndex + 1}`}
                   className="slideshow-photo-img"
+                  decoding="async"
                 />
               ) : (
                 <div className="seminar-photo-placeholder">

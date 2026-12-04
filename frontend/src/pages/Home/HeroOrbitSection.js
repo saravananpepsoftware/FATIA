@@ -271,6 +271,7 @@ const HeroOrbitSection = () => {
               src="/assets/erode-landmark.png"
               alt="Erode Landmark"
               className="hero-landmark-img"
+              decoding="async"
             />
           </div>
 
@@ -350,6 +351,7 @@ const HeroOrbitSection = () => {
                     src="/assets/logo.png"
                     alt="FATIA Apex Association Official Emblem"
                     className="seal-emblem-image"
+                    decoding="async"
                   />
                   {/* Specular Gloss Reflection Sheen */}
                   <div className="seal-specular-shine" />

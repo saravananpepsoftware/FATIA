@@ -19,6 +19,8 @@ const BoardMemberCard = ({ member, highlight = false, hideImage = false }) => {
               src={member.image}
               alt={nameEnglish}
               className="board-member-photo-img"
+              loading="lazy"
+              decoding="async"
               onError={() => setImageError(true)}
             />
           ) : (

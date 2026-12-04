@@ -302,6 +302,7 @@
   margin-left: -225px;
   border-radius: 50%;
   animation: cometRevolve 12s linear infinite;
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -429,6 +430,7 @@
   height: 215px;
   z-index: 5;
   animation: sealLevitation 5s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes sealLevitation {
@@ -488,6 +490,7 @@
   z-index: 6;
   animation: orbitRevolve 36s linear infinite;
   transform-origin: center center;
+  will-change: transform;
 }
 
 .orbit-stage-wrapper:hover .orbit-badges-rotator,
@@ -518,6 +521,7 @@
 /* Counter-revolve wrapper so badges stay strictly level, readable & upright */
 .orbit-counter-wrapper {
   animation: counterRevolve 36s linear infinite;
+  will-change: transform;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -31,6 +31,8 @@ const Footer = () => {
             src="/assets/erode-landmark.png"
             alt=""
             className="footer-landmark-img"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -48,6 +50,8 @@ const Footer = () => {
                   src="/assets/logo.png"
                   alt="FATIA Logo"
                   className="footer-logo-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="footer-logo-divider" />

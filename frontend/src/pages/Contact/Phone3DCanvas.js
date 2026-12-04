@@ -32,9 +32,8 @@ const Phone3DCanvas = () => {
       premultipliedAlpha: false,
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.shadowMap.enabled = false;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     currentMount.appendChild(renderer.domElement);
 
@@ -96,15 +95,15 @@ const Phone3DCanvas = () => {
         opacity: alpha,
       });
 
-      // Clear Crystal Acrylic Rotary Wheel
+      // Clear Crystal Acrylic Rotary Wheel (lightweight single-pass material)
       const dialRing = new THREE.MeshPhysicalMaterial({
         color: 0xFFFFFF,
-        roughness: 0.05,
-        metalness: 0.0,
-        transmission: 0.88,
-        thickness: 0.22,
+        roughness: 0.08,
+        metalness: 0.08,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
         transparent: true,
-        opacity: isReflection ? 0.20 : 0.92,
+        opacity: isReflection ? 0.16 : 0.42,
       });
 
       // Dark Acoustic Grille / Rubber Feet
@@ -772,7 +771,6 @@ const Phone3DCanvas = () => {
     // Key warm directional light from front-top-right
     const keyLight = new THREE.DirectionalLight(0xFFFAF2, 2.9);
     keyLight.position.set(3, 5, 5);
-    keyLight.castShadow = true;
     scene.add(keyLight);
 
     // Front-left fill bounce light
@@ -822,9 +820,15 @@ const Phone3DCanvas = () => {
     currentMount.addEventListener('mouseleave', handleMouseLeave);
     currentMount.addEventListener('click', handleClick);
 
-    let animationFrameId;
+    let animationFrameId = null;
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
 
     const animate = () => {
+      if (!isVisible || !isTabVisible) {
+        animationFrameId = null;
+        return;
+      }
       animationFrameId = requestAnimationFrame(animate);
       const elapsedTime = clock.getElapsedTime();
 
@@ -904,13 +908,49 @@ const Phone3DCanvas = () => {
       renderer.render(scene, camera);
     };
 
-    animate();
+    const startLoop = () => {
+      if (animationFrameId === null && isVisible && isTabVisible) {
+        clock.getDelta();
+        animate();
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) {
+        startLoop();
+      } else if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    let intersectionObserver = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true;
+          if (isVisible) {
+            startLoop();
+          } else if (animationFrameId !== null) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+          }
+        },
+        { threshold: 0.05 }
+      );
+      intersectionObserver.observe(currentMount);
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    startLoop();
 
     // Resize
     const handleResize = () => {
       if (!currentMount) return;
       const newWidth = currentMount.clientWidth;
       const newHeight = currentMount.clientHeight;
+      if (!newWidth || !newHeight) return;
       camera.aspect = newWidth / newHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(newWidth, newHeight);
@@ -919,7 +959,9 @@ const Phone3DCanvas = () => {
     window.addEventListener('resize', handleResize);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
+      if (intersectionObserver) intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', handleResize);
       if (currentMount) {
         currentMount.removeEventListener('mousemove', handleMouseMove);
@@ -930,6 +972,18 @@ const Phone3DCanvas = () => {
           currentMount.removeChild(renderer.domElement);
         }
       }
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => {
+            if (m.map) m.map.dispose();
+            m.dispose();
+          });
+        }
+      });
+      digitTextures.forEach((tex) => tex.dispose());
+      shadowTexture.dispose();
       renderer.dispose();
     };
   }, []);

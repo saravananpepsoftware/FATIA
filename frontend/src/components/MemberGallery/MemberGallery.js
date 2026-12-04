@@ -58,11 +58,33 @@ const MemberGallery = ({ photos = [], title = 'Photo Highlights', year = '' }) =
 
   useEffect(() => {
     if (totalPhotos <= 1) return;
-    const timer = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % totalPhotos);
-    }, 3000);
+    let timer = null;
 
-    return () => clearInterval(timer);
+    const startTimer = () => {
+      if (timer || document.hidden) return;
+      timer = setInterval(() => {
+        setCurrentIndex((prevIndex) => (prevIndex + 1) % totalPhotos);
+      }, 3000);
+    };
+
+    const handleVisibility = () => {
+      if (document.hidden) {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      } else {
+        startTimer();
+      }
+    };
+
+    startTimer();
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      if (timer) clearInterval(timer);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, [totalPhotos]);
 
   const handlePrev = (e) => {
@@ -148,6 +170,9 @@ const MemberGallery = ({ photos = [], title = 'Photo Highlights', year = '' }) =
           {displayPhotos.map((photo, idx) => {
             const isError = imageErrors[idx] || !photo?.url;
             const isActive = idx === currentIndex;
+            const isAdjacent =
+              idx === (currentIndex + 1) % totalPhotos ||
+              idx === (currentIndex - 1 + totalPhotos) % totalPhotos;
 
             return (
               <div
@@ -160,6 +185,8 @@ const MemberGallery = ({ photos = [], title = 'Photo Highlights', year = '' }) =
                     src={photo.url}
                     alt={photo.caption || `Fair Photo ${idx + 1}`}
                     className="carousel-hero-image"
+                    loading={isActive || isAdjacent ? 'eager' : 'lazy'}
+                    decoding="async"
                     style={photo?.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
                     onError={() => handleImageError(idx)}
                   />
@@ -198,6 +225,8 @@ const MemberGallery = ({ photos = [], title = 'Photo Highlights', year = '' }) =
                   src={photo.url}
                   alt={photo.caption || `Thumbnail ${idx + 1}`}
                   className="carousel-thumb-img"
+                  loading="lazy"
+                  decoding="async"
                   onError={() => handleImageError(idx)}
                 />
               ) : (

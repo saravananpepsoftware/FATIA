@@ -48,6 +48,8 @@ const AssociationCard = ({ association, isRuby = false }) => {
                 src={association.logo}
                 alt={association.name}
                 className="association-custom-logo"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           ) : (

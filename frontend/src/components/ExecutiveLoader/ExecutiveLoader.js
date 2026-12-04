@@ -5,15 +5,15 @@ const ExecutiveLoader = ({ onComplete }) => {
   const [stage, setStage] = useState('active'); // active | finishing | done
 
   useEffect(() => {
-    // Step 5: Begin exit transition at 2.6s and complete at 3.0s
+    // Fast 950ms executive welcome transition so first paint isn't delayed
     const timerFinish = setTimeout(() => {
       setStage('finishing');
-    }, 2600);
+    }, 700);
 
     const timerDone = setTimeout(() => {
       setStage('done');
       if (onComplete) onComplete();
-    }, 3000);
+    }, 950);
 
     return () => {
       clearTimeout(timerFinish);
@@ -24,7 +24,13 @@ const ExecutiveLoader = ({ onComplete }) => {
   if (stage === 'done') return null;
 
   return (
-    <div className={`executive-loader-overlay ${stage === 'finishing' ? 'fade-out' : ''}`}>
+    <div
+      className={`executive-loader-overlay ${stage === 'finishing' ? 'fade-out' : ''}`}
+      onClick={() => {
+        setStage('done');
+        if (onComplete) onComplete();
+      }}
+    >
       {/* Background Spotlight & Vignette */}
       <div className="loader-spotlight" />
       <div className="loader-vignette" />

@@ -19,6 +19,8 @@ const SilverJubileeMedallion = ({ member }) => {
               src={member.image}
               alt={name}
               className="silver-jubilee-avatar-img"
+              loading="lazy"
+              decoding="async"
               onError={() => setImgError(true)}
             />
           </div>
@@ -32,19 +34,6 @@ const SilverJubileeMedallion = ({ member }) => {
 
         {/* Asymmetrical Dual Crescent Arcs: Maroon Bottom-Left, Gold Top-Right */}
         <svg className="silver-jubilee-arcs-svg" viewBox="0 0 140 140" aria-hidden="true">
-          <defs>
-            <linearGradient id="sjMaroonArc" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#4D0612" />
-              <stop offset="50%" stopColor="#7D0C1E" />
-              <stop offset="100%" stopColor="#4D0612" />
-            </linearGradient>
-            <linearGradient id="sjGoldArc" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#E6C25B" />
-              <stop offset="50%" stopColor="#FFF6CC" />
-              <stop offset="100%" stopColor="#C89B2B" />
-            </linearGradient>
-          </defs>
-
           {/* Maroon Arc on Bottom-Left */}
           <path
             d="M 55.5 124.1 L 51.3 123.4 L 47.0 122.4 L 42.8 121.1 L 38.7 119.4 L 34.8 117.3 L 30.9 114.9 L 27.3 112.2 L 23.9 109.1 L 20.8 105.8 L 17.9 102.1 L 15.4 98.2 L 13.2 94.1 L 11.4 89.8 L 10.0 85.3 L 8.9 80.8 L 8.3 76.1 L 8.1 71.4 L 8.4 66.8 L 9.0 62.2 L 10.1 57.6 L 11.5 53.2 L 13.3 49.0 L 15.5 45.0 L 17.9 41.1 L 20.7 37.6 L 23.7 34.3 L 27.0 31.3 L 30.5 28.6 L 34.1 26.2 L 37.9 24.1 L 34.5 26.7 L 31.3 29.5 L 28.4 32.5 L 25.7 35.8 L 23.2 39.2 L 21.0 42.9 L 19.1 46.6 L 17.5 50.5 L 16.2 54.6 L 15.2 58.7 L 14.5 62.9 L 14.1 67.1 L 14.0 71.3 L 14.3 75.5 L 14.9 79.7 L 15.7 83.9 L 16.9 87.9 L 18.5 91.9 L 20.3 95.7 L 22.3 99.4 L 24.7 102.9 L 27.3 106.2 L 30.2 109.4 L 33.3 112.3 L 36.6 114.9 L 40.0 117.3 L 43.7 119.4 L 47.5 121.3 L 51.5 122.8 L 55.5 124.1 Z"
@@ -103,6 +92,20 @@ const HonouraryMembers = () => {
 
   return (
     <PageContainer className="honourary-page-container">
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <defs>
+          <linearGradient id="sjMaroonArc" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#4D0612" />
+            <stop offset="50%" stopColor="#7D0C1E" />
+            <stop offset="100%" stopColor="#4D0612" />
+          </linearGradient>
+          <linearGradient id="sjGoldArc" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#E6C25B" />
+            <stop offset="50%" stopColor="#FFF6CC" />
+            <stop offset="100%" stopColor="#C89B2B" />
+          </linearGradient>
+        </defs>
+      </svg>
       <div className="honourary-showcase-fullscreen">
         {/* Top-Left Ribbon: Edge to Edge */}
         <div className="honourary-ribbon-tl-wrapper" aria-hidden="true">
